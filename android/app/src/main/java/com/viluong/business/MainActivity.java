@@ -288,25 +288,20 @@ public class MainActivity extends BridgeActivity {
             Intent enableIntent = new Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE);
             bluetoothEnableLauncher.launch(enableIntent);
         } catch (Throwable t) {
-            Log.e(TAG, "ACTION_REQUEST_ENABLE failed, opening Quick Settings panel", t);
+            Log.e(TAG, "ACTION_REQUEST_ENABLE failed, opening Bluetooth settings", t);
             openBluetoothQuickPanel();
         }
     }
 
     public void openBluetoothQuickPanel() {
         try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                Intent panelIntent = new Intent(Settings.Panel.ACTION_BLUETOOTH);
-                startActivity(panelIntent);
-                return;
-            }
             Intent settingsIntent = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS);
             settingsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             startActivity(settingsIntent);
         } catch (Throwable t) {
             Log.e(TAG, "openBluetoothQuickPanel failed", t);
             try {
-                Intent fallback = new Intent(Settings.ACTION_BLUETOOTH_SETTINGS);
+                Intent fallback = new Intent(Settings.ACTION_SETTINGS);
                 fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(fallback);
             } catch (Throwable ignored) {
